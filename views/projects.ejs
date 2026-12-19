@@ -1,0 +1,27 @@
+<%- include("partials/head", { title, description }) %>
+<%- include("partials/header") %>
+<main id="main">
+  <section class="page-hero section-wrap">
+    <span class="eyebrow">Phurvamano / project portfolio</span>
+    <h1>Projects with<br><em>purpose.</em></h1>
+    <p class="page-lede">A selection of Phurvamano projects across architecture, interiors, planning and visualization.</p>
+    <span class="section-index">02 — PROJECTS / <%= projects.length %> STUDIES</span>
+  </section>
+  <section class="projects-list section-wrap">
+    <div class="filter-row" role="group" aria-label="Filter projects">
+      <button class="filter-button is-active" type="button" data-filter="All" aria-pressed="true">All projects <span><%= projects.length %></span></button>
+      <button class="filter-button" type="button" data-filter="Architecture" aria-pressed="false">Architecture</button>
+      <button class="filter-button" type="button" data-filter="Interiors" aria-pressed="false">Interiors</button>
+      <button class="filter-button" type="button" data-filter="Visualization" aria-pressed="false">Visualization</button>
+      <button class="filter-button" type="button" data-filter="Academic" aria-pressed="false">Academic</button>
+      <button class="filter-button" type="button" data-filter="Competition" aria-pressed="false">Competition</button>
+    </div>
+    <div class="project-grid project-grid-all" id="project-grid">
+      <% projects.forEach((project, index) => { %>
+        <%- include("partials/project-card", { project, index }) %>
+      <% }) %>
+    </div>
+    <p class="empty-filter" hidden>No projects in this category yet.</p>
+  </section>
+</main>
+<%- include("partials/footer") %>

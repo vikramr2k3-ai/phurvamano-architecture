@@ -1,0 +1,53 @@
+<%- include("partials/head", { title, description }) %>
+<%- include("partials/header") %>
+<main id="main">
+  <section class="about-hero section-wrap">
+    <div class="about-hero-copy">
+      <span class="eyebrow">About the company / 01</span>
+      <h1>We are<br><em><%= company.name %>.</em></h1>
+      <p class="page-lede"><%= company.tagline %></p>
+      <p><%= company.description %> We work across concept development, technical documentation and visual communication to carry ideas through each stage of design.</p>
+    </div>
+    <figure class="company-frame">
+      <img src="/assets/images/hero-architecture.jpg" alt="Architectural concept illustrating a home integrated with its landscape" fetchpriority="high">
+      <figcaption><span>PHURVAMANO</span><span>ARCHITECTURE · PLANNING · CONSTRUCTION</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="journey-strip section-wrap">
+    <span class="eyebrow">What guides our work</span>
+    <div class="journey-stops">
+      <% company.principles.forEach((principle, index) => { %>
+        <article><span><%= String(index + 1).padStart(2, "0") %></span><h3><%= principle.title %></h3><p><%= principle.detail %></p></article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="about-facts section-wrap">
+    <div class="section-heading"><div><span class="eyebrow">Integrated capabilities</span><h2>One connected<br><em>design practice.</em></h2></div></div>
+    <div class="fact-band">
+      <% company.services.slice(0, 4).forEach((service, index) => { %>
+        <div><strong><%= String(index + 1).padStart(2, "0") %></strong><span><%= service.name %></span></div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="expertise section-wrap company-process">
+    <div class="expertise-heading">
+      <div><span class="eyebrow">How we work</span><h2>From brief<br>to <em>clear direction.</em></h2></div>
+      <p>A considered process keeps the project purpose in view from the first conversation.</p>
+    </div>
+    <div class="expertise-grid">
+      <% company.process.forEach((step, index) => { %>
+        <article><span><%= String(index + 1).padStart(2, "0") %></span><h3><%= step.name %></h3><p><%= step.detail %></p></article>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="home-contact section-wrap">
+    <span class="eyebrow">Have a project in mind?</span>
+    <h2>Let’s make room<br>for <em>what matters.</em></h2>
+    <a class="button button-dark" href="/contact/">Talk to Phurvamano <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+<%- include("partials/footer") %>
