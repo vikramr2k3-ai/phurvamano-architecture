@@ -5,10 +5,14 @@ HTML, CSS and browser JavaScript. The project pages present the residential,
 hospitality, infrastructure, workplace, academic and visualization projects
 from the supplied reference PDF as Phurvamano company projects.
 
+The Architect & CEO page presents Man Mohana M's professional experience,
+education, academic recognition and design tools based on the supplied CV.
+Personal contact details and the source CV itself are not published.
+
 The visual direction follows the reference: warm paper tones, olive and clay
 accents, editorial typography, restrained rules and generous architectural
 imagery. Project images in `public/assets/images/` are optimized crops from
-the supplied PDF, and the header uses the supplied Phurvamano logo.
+the supplied PDF and project photos, alongside the CV portrait and company logo.
 
 ## Run locally
 
@@ -26,10 +30,8 @@ Open `http://localhost:3000`. To run the automated route and project checks:
 npm test
 ```
 
-The contact form validates submissions and sends them through SMTP when the
-variables below are configured. Without SMTP settings it displays a clear
-notice and directs visitors to the published contact email; it does not pretend
-the enquiry was sent.
+The contact page uses direct phone, WhatsApp and email links. It does not use a
+web form or require SMTP configuration.
 
 ## Deploy on Hostinger hPanel
 
@@ -46,41 +48,29 @@ Hostinger VPS; uploading the files as a PHP-only website will not run Express.
 3. Set the startup file/command to `server.js` or `npm start`, as requested by
    the panel, and install packages with `npm install`. The server binds to
    `0.0.0.0` and uses the `PORT` provided by Hostinger.
-4. Add the environment variables in the hPanel app settings. SMTP is optional;
-   it is required only if the contact form should deliver email:
-
-   | Variable | Purpose |
-   | --- | --- |
-   | `CONTACT_TO` | Inbox that receives Phurvamano project enquiries |
-   | `SMTP_HOST` | SMTP server hostname (Hostinger Email: `smtp.hostinger.com`) |
-   | `SMTP_PORT` | `465` for implicit TLS or `587` for STARTTLS |
-   | `SMTP_USERNAME` | SMTP account username |
-   | `SMTP_PASSWORD` | SMTP account password |
-   | `SMTP_FROM` | Optional sender address accepted by the mail provider |
-
-   For Hostinger Email, start with port `465`; the app enables TLS automatically
-   for that port. Keep credentials in hPanel settings, never in source control.
-5. Start/restart the app, connect the domain, enable SSL, and check
+4. Start/restart the app, connect the domain, enable SSL, and check
    `https://your-domain/healthz`. Also test the home page, project filters,
-   individual project pages, the 404 page and contact form.
+   leadership page, individual project pages, the 404 page, and the contact
+   page's phone, WhatsApp and email links.
 
-Local SMTP settings can be placed in `.env` (excluded by `.gitignore`); use
-`.env.example` as the variable-name reference. hPanel reads environment
-variables from its app settings rather than the local `.env` file.
+Use `.env.example` for the optional local `PORT` override. Hostinger provides
+the application port through hPanel.
 
 ## Main paths
 
-- `server.js` — Express app, page routes, contact form and health check
+- `server.js` — Express app, page routes, direct contact details and health check
 - `data/projects.js` — project descriptions, details and facts presented on the site
-- `data/company.js` — Phurvamano company description, services and approach
+- `data/company.js` — company content, leadership profile, services and approach
 - `views/` — server-rendered HTML templates
+- `views/leadership.ejs` — CV-based Architect & CEO page
 - `public/assets/css/style.css` — responsive visual design
 - `public/assets/js/site.js` — mobile navigation and project filters
-- `public/assets/images/` — optimized visual assets cropped from the PDF and supplied brand logo
-- `tests/app.test.js` — route, project content, contact validation and image tests
+- `public/assets/images/` — optimized project imagery, CEO portrait and brand logo
+- `tests/app.test.js` — route, leadership, project, contact and image tests
 
 Project descriptions and facts were prepared from the supplied PDF. Review
 spelling, project information and contact details before publishing.
 
-The original `Man_Mohana_M_Portfolio.pdf`, `docs/` materials and
-`requirements-docs.txt` are retained separately from the deployed Node.js site.
+The supplied portfolio and CV PDFs and the original `photos/` folder are local
+source materials and are excluded from Git. The CV itself is not published;
+only the selected, optimized project images and portrait are included in the site.
