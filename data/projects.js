@@ -120,6 +120,18 @@ const projects = [
     category: "Interiors",
     location: "London, United Kingdom",
     image: "/assets/images/manipal-canteen.jpg",
+    gallery: [
+      {
+        image: "/assets/images/manipal-canteen-view-02.jpg",
+        alt: "Dining area and planted feature wall in the Manipal Group office canteen",
+        caption: "Dining area and planted feature wall"
+      },
+      {
+        image: "/assets/images/manipal-canteen-view-03.jpg",
+        alt: "Second view of the Manipal Group office canteen with a dining counter and lounge seating",
+        caption: "Dining counter and informal lounge"
+      }
+    ],
     description:
       "A lively workplace canteen designed to make everyday dining feel restorative. A linear dining spine, planted feature wall and tactile finishes bring energy and warmth to the shared space.",
     approach:
@@ -139,6 +151,23 @@ const projects = [
     category: "Interiors",
     location: "Oxford, United Kingdom",
     image: "/assets/images/oxford-bedroom.jpg",
+    gallery: [
+      {
+        image: "/assets/images/oxford-bedroom-suite-01.jpg",
+        alt: "Seating and dressing area within the Oxford private residence",
+        caption: "Dressing and seating area"
+      },
+      {
+        image: "/assets/images/oxford-bedroom-suite-02.jpg",
+        alt: "Marble shower and vanity in the Oxford private residence",
+        caption: "Marble shower and vanity"
+      },
+      {
+        image: "/assets/images/oxford-bedroom-suite-03.jpg",
+        alt: "Bathroom and fitted wardrobe detailing in the Oxford private residence",
+        caption: "Bathroom and wardrobe detailing"
+      }
+    ],
     description:
       "A soft contemporary retreat with layered neutrals, a sculpted upholstered headboard and quiet, integrated lighting. The room balances tailored detail with a relaxed, personal atmosphere.",
     approach:
@@ -215,6 +244,18 @@ const projects = [
     category: "Interiors",
     location: "Jeddah, Saudi Arabia",
     image: "/assets/images/jeddah-bedroom.jpg",
+    gallery: [
+      {
+        image: "/assets/images/jeddah-bedroom-view-02.jpg",
+        alt: "Front view of the Jeddah master bedroom with classical wall mouldings",
+        caption: "Master bedroom and decorative wall detailing"
+      },
+      {
+        image: "/assets/images/jeddah-bedroom-view-03.jpg",
+        alt: "Alternate view of the Jeddah master bedroom with layered curtains",
+        caption: "Alternate bedroom view"
+      }
+    ],
     description:
       "A refined bedroom with classical wall mouldings, a sculpted headboard and a restrained palette of soft stone, warm metal and layered textiles.",
     approach:
@@ -225,6 +266,32 @@ const projects = [
       ["Focus", "Master bedroom"],
       ["Scope", "Interior design & 3D visualization"],
       ["Mood", "Soft contemporary and elegant"]
+    ]
+  },
+  {
+    slug: "jeddah-residence-interiors",
+    title: "Private Residence — Kitchen & Bathroom",
+    type: "Residential interior · 3D visualization",
+    category: "Interiors",
+    location: "Jeddah, Saudi Arabia",
+    image: "/assets/images/jeddah-residential-kitchen.jpg",
+    gallery: [
+      {
+        image: "/assets/images/jeddah-residential-bathroom.jpg",
+        alt: "Stone-finished bathroom with a walk-in shower and timber vanity in the Jeddah residence",
+        caption: "Bathroom with walk-in shower and timber vanity"
+      }
+    ],
+    description:
+      "A bright residential kitchen with tailored white cabinetry, a marble island and warm metallic details, paired with a calm, stone-finished bathroom.",
+    approach:
+      "Custom cabinetry and a central island organize the kitchen, while a restrained palette and natural light carry through to the adjoining bathroom.",
+    highlights: ["Custom kitchen cabinetry", "Marble island", "Natural daylight", "Stone-finished bathroom"],
+    facts: [
+      ["Project type", "Private residential"],
+      ["Scope", "Interior design & 3D visualization"],
+      ["Spaces", "Kitchen and bathroom"],
+      ["Location", "Jeddah, Saudi Arabia"]
     ]
   },
   {
