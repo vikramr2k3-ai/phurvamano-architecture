@@ -22,7 +22,7 @@ after(async () => {
 });
 
 test("primary pages render successfully", async () => {
-  for (const route of ["/", "/projects/", "/about/", "/contact/"]) {
+  for (const route of ["/", "/projects/", "/about/", "/leadership/", "/contact/"]) {
     const response = await fetch(`${origin}${route}`);
     assert.equal(response.status, 200, route);
     assert.match(response.headers.get("content-type"), /text\/html/);
@@ -36,6 +36,7 @@ test("top navigation uses company-site links instead of Selected work", async ()
   assert.match(html, /<a href="\/"[^>]*>Home<\/a>/);
   assert.match(html, />Projects<\/a>/);
   assert.match(html, />Services<\/a>/);
+  assert.match(html, /href="\/leadership\/"[^>]*>Architect &amp; CEO<\/a>/);
   assert.doesNotMatch(html, />Selected work<\/a>/);
 });
 
@@ -49,11 +50,58 @@ test("company pages use Phurvamano branding and not a personal profile", async (
   }
 });
 
-test("portfolio lists all fifteen projects and their original titles", async () => {
+test("turnkey services appear on the home page", async () => {
+  const home = await fetch(`${origin}/`);
+  const homeHtml = await home.text();
+  assert.match(homeHtml, /End-to-end design &amp; construction/);
+  assert.match(homeHtml, /procurement, construction and final handover/);
+  assert.match(homeHtml, /Construction delivery &amp; handover/);
+});
+
+test("contact page uses updated direct phone, WhatsApp and email links without a form", async () => {
+  const contact = await fetch(`${origin}/contact/`);
+  const contactHtml = await contact.text();
+  assert.match(contactHtml, /href="mailto:lord@phurvamano\.com"/);
+  assert.match(contactHtml, /href="tel:\+971568243149"/);
+  assert.match(contactHtml, /href="https:\/\/wa\.me\/971568243149"/);
+  assert.match(contactHtml, /\+971 56 824 3149/);
+  assert.doesNotMatch(contactHtml, /<form|Send enquiry|manmohanvaishu@gmail\.com|7019647973/i);
+});
+
+test("leadership page presents CV-based professional details without personal contact data", async () => {
+  const response = await fetch(`${origin}/leadership/`);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+
+  assert.match(html, /href="\/leadership\/" aria-current="page">Architect &amp; CEO<\/a>/);
+  assert.match(html, /Man Mohana M/);
+  assert.match(html, /Architect &amp; CEO/);
+  assert.match(html, /Coventry University/);
+  assert.match(html, /KAF \(Kembhavi\) Architects/);
+  assert.match(html, /Sustainable Apartment Design/);
+  assert.doesNotMatch(html, /\+91 701964797|phurvamano@gmail\.com|11\/38 14th main|01\/09\/1997/i);
+  assert.match(html, /src="\/assets\/images\/man-mohana-m-ceo\.jpg"/);
+
+  const biography = html.match(/<p class="leadership-biography">([^<]+)<\/p>/);
+  assert.ok(biography, "leadership biography is rendered");
+  const biographyWordCount = biography[1].trim().split(/\s+/).length;
+  assert.ok(
+    biographyWordCount >= 100 && biographyWordCount <= 150,
+    `expected 100–150 biography words, received ${biographyWordCount}`
+  );
+
+  const portraitPath = path.join(__dirname, "..", "public", "assets", "images", "man-mohana-m-ceo.jpg");
+  assert.ok(fs.existsSync(portraitPath));
+  const portrait = await fetch(`${origin}/assets/images/man-mohana-m-ceo.jpg`);
+  assert.equal(portrait.status, 200);
+  assert.match(portrait.headers.get("content-type"), /image\/jpeg/);
+});
+
+test("portfolio lists all sixteen projects and their original titles", async () => {
   const response = await fetch(`${origin}/projects/`);
   const html = await response.text();
 
-  assert.equal(projects.length, 15);
+  assert.equal(projects.length, 16);
   for (const project of projects) {
     assert.ok(html.includes(project.title.replace(/&/g, "&amp;")), project.title);
     assert.ok(html.includes(`/projects/${project.slug}`), project.slug);
@@ -70,15 +118,15 @@ test("project routes render details and unknown slugs return the branded 404", a
   assert.match(await missing.text(), /Page not found/);
 });
 
-test("contact form rejects incomplete or malformed enquiries", async () => {
+test("contact form submission endpoint is no longer available", async () => {
   const response = await fetch(`${origin}/contact/`, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ name: "A", email: "not-an-email", message: "" })
+    body: new URLSearchParams({ name: "A", email: "a@example.com", message: "Project" })
   });
 
-  assert.equal(response.status, 400);
-  assert.match(await response.text(), /valid email address/);
+  assert.equal(response.status, 404);
+  assert.match(await response.text(), /Page not found/);
 });
 
 test("project images are present and served locally", async () => {
@@ -90,6 +138,26 @@ test("project images are present and served locally", async () => {
   const response = await fetch(`${origin}${projects[0].image}`);
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /image\/jpeg/);
+});
+
+test("supporting project gallery images render and are served locally", async () => {
+  const projectsWithGallery = projects.filter((project) => project.gallery?.length);
+  assert.ok(projectsWithGallery.length > 0);
+
+  for (const project of projectsWithGallery) {
+    const response = await fetch(`${origin}/projects/${project.slug}`);
+    assert.equal(response.status, 200, project.slug);
+    const html = await response.text();
+
+    for (const image of project.gallery) {
+      const imagePath = path.join(__dirname, "..", "public", image.image.replace(/^\//, ""));
+      assert.ok(fs.existsSync(imagePath), image.image);
+      assert.ok(html.includes(`src="${image.image}"`), image.image);
+      const imageResponse = await fetch(`${origin}${image.image}`);
+      assert.equal(imageResponse.status, 200, image.image);
+      assert.match(imageResponse.headers.get("content-type"), /image\/jpeg/);
+    }
+  }
 });
 
 test("the supplied brand mark is served as a local image", async () => {
