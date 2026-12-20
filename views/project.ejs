@@ -36,6 +36,21 @@
       </div>
     </div>
   </section>
+  <% if (project.gallery && project.gallery.length) { %>
+    <section class="detail-gallery section-wrap" aria-labelledby="gallery-heading">
+      <div class="section-heading">
+        <div><span class="eyebrow">Project imagery</span><h2 id="gallery-heading">Views & <em>details.</em></h2></div>
+      </div>
+      <div class="detail-gallery-grid">
+        <% project.gallery.forEach((image) => { %>
+          <figure class="detail-gallery-item">
+            <img src="<%= image.image %>" alt="<%= image.alt %>" loading="lazy">
+            <figcaption><%= image.caption %></figcaption>
+          </figure>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
   <% if (relatedProjects.length) { %>
     <section class="related-work section-wrap">
       <div class="section-heading"><div><span class="eyebrow">Keep exploring</span><h2>Related <em>projects.</em></h2></div><a class="text-link" href="/projects/">All projects <span aria-hidden="true">↗</span></a></div>

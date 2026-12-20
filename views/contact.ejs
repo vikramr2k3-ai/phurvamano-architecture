@@ -13,34 +13,20 @@
         <% }) %>
         <div><span>Project locations</span><p>India · United Kingdom · United Arab Emirates</p></div>
       </div>
-      <p class="sample-note">For project enquiries, share a little about the place, scope and timeline.</p>
+      <p class="sample-note">Call, WhatsApp or email us to discuss your project scope, location and timing.</p>
     </div>
-    <form class="contact-form" method="post" action="/contact/">
-      <% if (status) { %><p class="form-status form-status-<%= status.type %>" role="status"><%= status.text %></p><% } %>
-      <label for="name">Your name</label>
-      <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required value="<%= values.name || '' %>">
-      <label for="email">Email address</label>
-      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required value="<%= values.email || '' %>">
-      <label for="project-type">What are you planning?</label>
-      <select id="project-type" name="projectType">
-        <option value="">Choose an area (optional)</option>
-        <option <%= values.projectType === "Architecture" ? "selected" : "" %>>Architecture</option>
-        <option <%= values.projectType === "Planning" ? "selected" : "" %>>Planning</option>
-        <option <%= values.projectType === "Interior design" ? "selected" : "" %>>Interior design</option>
-        <option <%= values.projectType === "BIM & documentation" ? "selected" : "" %>>BIM & documentation</option>
-        <option <%= values.projectType === "3D visualization" ? "selected" : "" %>>3D visualization</option>
-        <option <%= values.projectType === "Construction documentation" ? "selected" : "" %>>Construction documentation</option>
-        <option <%= values.projectType === "Something else" ? "selected" : "" %>>Something else</option>
-      </select>
-      <label for="message">A little about the project</label>
-      <textarea id="message" name="message" rows="5" maxlength="5000" required><%= values.message || '' %></textarea>
-      <div class="form-trap" aria-hidden="true">
-        <label for="website">Leave this field empty</label>
-        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    <section class="contact-direct" aria-labelledby="contact-direct-title">
+      <span class="eyebrow">Reach us directly</span>
+      <h2 id="contact-direct-title">Let’s talk about your project.</h2>
+      <p>Contact Phurvamano to discuss architecture, interiors or a complete design-and-construction project.</p>
+      <div class="contact-direct-actions">
+        <% contactPhones.forEach((phone) => { %>
+          <a class="button button-dark" href="tel:<%= phone.href %>">Call <%= phone.display %> <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="<%= phone.whatsapp %>" target="_blank" rel="noopener noreferrer">WhatsApp Phurvamano <span aria-hidden="true">↗</span></a>
+        <% }) %>
+        <a class="button button-outline" href="mailto:<%= contactEmail %>">Email Phurvamano <span aria-hidden="true">↗</span></a>
       </div>
-      <button class="button button-dark form-submit" type="submit">Send enquiry <span aria-hidden="true">↗</span></button>
-      <p class="form-note">Your details are used only to respond to this enquiry.</p>
-    </form>
+    </section>
   </section>
 </main>
 <%- include("partials/footer") %>
