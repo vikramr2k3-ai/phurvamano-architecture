@@ -177,3 +177,19 @@ test("browser tabs use the supplied brand favicon", async () => {
   assert.equal(favicon.status, 200);
   assert.match(favicon.headers.get("content-type"), /image\/x-icon/);
 });
+
+test("search crawlers are allowed and the sitemap covers site pages and projects", async () => {
+  const robots = await fetch(`${origin}/robots.txt`);
+  assert.equal(robots.status, 200);
+  const robotsText = await robots.text();
+  assert.match(robotsText, /User-agent: \*/);
+  assert.match(robotsText, /Allow: \//);
+  assert.match(robotsText, /Sitemap: https:\/\/www\.phurvamano\.com\/sitemap\.xml/);
+
+  const sitemap = await fetch(`${origin}/sitemap.xml`);
+  assert.equal(sitemap.status, 200);
+  assert.match(sitemap.headers.get("content-type"), /application\/xml/);
+  const sitemapXml = await sitemap.text();
+  assert.match(sitemapXml, /https:\/\/www\.phurvamano\.com\/projects\/mhaevaa-luxury-apartments/);
+  assert.equal((sitemapXml.match(/<url>/g) || []).length, projects.length + 5);
+});
