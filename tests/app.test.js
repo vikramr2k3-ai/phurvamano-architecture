@@ -193,3 +193,12 @@ test("search crawlers are allowed and the sitemap covers site pages and projects
   assert.match(sitemapXml, /https:\/\/www\.phurvamano\.com\/projects\/mhaevaa-luxury-apartments/);
   assert.equal((sitemapXml.match(/<url>/g) || []).length, projects.length + 5);
 });
+
+test("Google Search Console verification file is served from the site root", async () => {
+  const response = await fetch(`${origin}/google4864070acdb7608b.html`);
+  assert.equal(response.status, 200);
+  assert.equal(
+    (await response.text()).trim(),
+    "google-site-verification: google4864070acdb7608b.html"
+  );
+});
