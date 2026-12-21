@@ -56,6 +56,14 @@ Hostinger VPS; uploading the files as a PHP-only website will not run Express.
 Use `.env.example` for the optional local `PORT` override. Hostinger provides
 the application port through hPanel.
 
+## Google search indexing
+
+The site publishes `/robots.txt` to allow crawling and `/sitemap.xml` with its
+public pages and project details. After deploying, add the verified domain to
+Google Search Console, submit `https://www.phurvamano.com/sitemap.xml`, then
+use URL Inspection to request indexing for the homepage. Google controls its
+search-result title and description and may take time to refresh them.
+
 ## Main paths
 
 - `server.js` — Express app, page routes, direct contact details and health check

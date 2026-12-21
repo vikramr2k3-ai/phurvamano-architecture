@@ -6,6 +6,7 @@ const company = require("./data/company");
 
 const app = express();
 const publicDirectory = path.join(__dirname, "public");
+const siteOrigin = "https://www.phurvamano.com";
 const contactEmail = "lord@phurvamano.com";
 const contactPhones = [
   {
@@ -43,6 +44,18 @@ app.use((req, res, next) => {
 
 app.get("/healthz", (req, res) => {
   res.json({ status: "ok" });
+});
+
+app.get("/sitemap.xml", (req, res) => {
+  const pagePaths = ["/", "/projects/", "/about/", "/leadership/", "/contact/"];
+  const projectPaths = projects.map((project) => `/projects/${project.slug}`);
+  const urls = [...pagePaths, ...projectPaths]
+    .map((route) => `  <url><loc>${siteOrigin}${route}</loc></url>`)
+    .join("\n");
+
+  res.type("application/xml").send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`
+  );
 });
 
 app.get("/", (req, res) => {
