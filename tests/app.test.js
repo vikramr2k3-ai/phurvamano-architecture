@@ -165,3 +165,15 @@ test("the supplied brand mark is served as a local image", async () => {
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type"), /image\/png/);
 });
+
+test("browser tabs use the supplied brand favicon", async () => {
+  const page = await fetch(`${origin}/`);
+  const html = await page.text();
+  assert.match(html, /<link rel="icon" href="\/favicon\.ico\?v=1" type="image\/x-icon">/);
+
+  const faviconPath = path.join(__dirname, "..", "public", "favicon.ico");
+  assert.ok(fs.existsSync(faviconPath));
+  const favicon = await fetch(`${origin}/favicon.ico?v=1`);
+  assert.equal(favicon.status, 200);
+  assert.match(favicon.headers.get("content-type"), /image\/x-icon/);
+});
